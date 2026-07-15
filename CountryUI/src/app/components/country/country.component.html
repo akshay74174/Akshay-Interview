@@ -1,0 +1,216 @@
+<form #countryForm="ngForm">
+
+  <h2>Country Form</h2>
+
+  <table>
+
+    <!-- Country Name -->
+    <tr>
+      <td>Name</td>
+      <td>
+        <input
+          type="text"
+          name="countryName"
+          [(ngModel)]="country.countryName"
+          #countryName="ngModel"
+          required
+          minlength="3">
+
+        <div style="color:red" *ngIf="countryName.invalid && countryName.touched">
+          <small *ngIf="countryName.errors?.['required']">
+            Country Name is required.
+          </small>
+          <small *ngIf="countryName.errors?.['minlength']">
+            Minimum 3 characters required.
+          </small>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Country Code -->
+    <tr>
+      <td>Code</td>
+      <td>
+        <input
+          type="text"
+          name="countryCode"
+          [(ngModel)]="country.countryCode"
+          #countryCode="ngModel"
+          required
+          minlength="2"
+          maxlength="3">
+
+        <div style="color:red" *ngIf="countryCode.invalid && countryCode.touched">
+          <small *ngIf="countryCode.errors?.['required']">
+            Country Code is required.
+          </small>
+          <small *ngIf="countryCode.errors?.['minlength']">
+            Minimum 2 characters required.
+          </small>
+          <small *ngIf="countryCode.errors?.['maxlength']">
+            Maximum 3 characters allowed.
+          </small>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Capital -->
+    <tr>
+      <td>Capital</td>
+      <td>
+        <input
+          type="text"
+          name="capital"
+          [(ngModel)]="country.capital"
+          #capital="ngModel"
+          required>
+
+        <div style="color:red" *ngIf="capital.invalid && capital.touched">
+          <small>Capital is required.</small>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Currency -->
+    <tr>
+      <td>Currency</td>
+      <td>
+        <input
+          type="text"
+          name="currency"
+          [(ngModel)]="country.currency"
+          #currency="ngModel"
+          required>
+
+        <div style="color:red" *ngIf="currency.invalid && currency.touched">
+          <small>Currency is required.</small>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Population -->
+    <tr>
+      <td>Population</td>
+      <td>
+        <input
+          type="number"
+          name="population"
+          [(ngModel)]="country.population"
+          #population="ngModel"
+          required
+          min="1">
+
+        <div style="color:red" *ngIf="population.invalid && population.touched">
+          <small *ngIf="population.errors?.['required']">
+            Population is required.
+          </small>
+          <small *ngIf="population.errors?.['min']">
+            Population must be greater than 0.
+          </small>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Status -->
+    <tr>
+      <td>Status</td>
+      <td>
+        <input
+          type="checkbox"
+          name="isActive"
+          [(ngModel)]="country.isActive">
+        Active
+      </td>
+    </tr>
+
+    <!-- Buttons -->
+    <tr>
+      <td colspan="2">
+
+        <button
+          type="button"
+          *ngIf="!isEdit"
+          (click)="addCountry()"
+          [disabled]="countryForm.invalid">
+          Add
+        </button>
+
+        <button
+          type="button"
+          *ngIf="isEdit"
+          (click)="updateCountry()"
+          [disabled]="countryForm.invalid">
+          Update
+        </button>
+
+        <button
+          type="button"
+          (click)="clearForm()">
+          Clear
+        </button>
+
+      </td>
+    </tr>
+
+  </table>
+
+  <hr>
+
+  <h2>Country List</h2>
+
+  <table border="1" cellpadding="8">
+
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Code</th>
+        <th>Capital</th>
+        <th>Currency</th>
+        <th>Population</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let country of countries">
+
+        <td>{{ country.countryId }}</td>
+        <td>{{ country.countryName }}</td>
+        <td>{{ country.countryCode }}</td>
+        <td>{{ country.capital }}</td>
+        <td>{{ country.currency }}</td>
+        <td>{{ country.population }}</td>
+        <td>{{ country.isActive ? 'Active' : 'Inactive' }}</td>
+
+        <td>
+
+          <button
+            type="button"
+            (click)="editCountry(country)">
+            Edit
+          </button>
+
+          <button
+            type="button"
+            (click)="deleteCountry(country.countryId)">
+            Delete
+          </button>
+
+          <button
+            type="button"
+            (click)="payNow(country)">
+            Pay ₹500
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</form>
